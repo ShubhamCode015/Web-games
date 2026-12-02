@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Offline Web Games wg-4ef9c1702a
+# Offline Web Games wg-2f2ebf2613
 
 CACHE:
 app.js
@@ -13,6 +13,9 @@ games/farm/game.js
 games/farm/index.html
 games/farm/style.css
 games/games.json
+games/geometrydash/game.js
+games/geometrydash/index.html
+games/geometrydash/style.css
 games/gyani/game.js
 games/gyani/index.html
 games/gyani/questions.js
@@ -40,7 +43,6 @@ games/tictactoe/game.js
 games/tictactoe/index.html
 games/tictactoe/style.css
 icon.svg
-vendor/qrcode.min.js
 index.html
 manifest.json
 style.css
@@ -54,6 +56,7 @@ FALLBACK:
 games/bounce/ games/bounce/index.html
 games/boxing/ games/boxing/index.html
 games/farm/ games/farm/index.html
+games/geometrydash/ games/geometrydash/index.html
 games/gyani/ games/gyani/index.html
 games/hillclimb/ games/hillclimb/index.html
 games/ludo/ games/ludo/index.html

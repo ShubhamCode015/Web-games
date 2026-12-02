@@ -1,4 +1,4 @@
-const CACHE='wg-4ef9c1702a';
+const CACHE='wg-2f2ebf2613';
 const CORE=[
   './',
   './manifest.appcache',
@@ -13,6 +13,9 @@ const CORE=[
   './games/farm/index.html',
   './games/farm/style.css',
   './games/games.json',
+  './games/geometrydash/game.js',
+  './games/geometrydash/index.html',
+  './games/geometrydash/style.css',
   './games/gyani/game.js',
   './games/gyani/index.html',
   './games/gyani/questions.js',
@@ -40,7 +43,6 @@ const CORE=[
   './games/tictactoe/index.html',
   './games/tictactoe/style.css',
   './icon.svg',
-  './vendor/qrcode.min.js',
   './index.html',
   './manifest.json',
   './style.css'

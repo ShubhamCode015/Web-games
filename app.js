@@ -9,7 +9,8 @@ const DEFAULT_GAMES=[
   {title:'Snake',path:'games/snake/index.html',icon:'🐍',desc:'Classic snake — eat, grow, survive'},
   {title:'Bounce',path:'games/bounce/index.html',icon:'🔴',desc:'Bouncy ball ring adventure'},
   {title:'Tic Tac Toe',path:'games/tictactoe/index.html',icon:'❌',desc:'X/O strategy — bot, same phone or 2 phones'},
-  {title:'Ludo',path:'games/ludo/index.html',icon:'🎲',desc:'Classic 4-token race — bot, same phone or 2 phones'}
+  {title:'Ludo',path:'games/ludo/index.html',icon:'🎲',desc:'Classic 4-token race — bot, same phone or 2 phones'},
+  {title:'Geometry Dash',path:'games/geometrydash/index.html',icon:'🔺',desc:'10 neon levels — one-button rhythm runner'}
 ];
 const $=id=>document.getElementById(id);
 
@@ -120,6 +121,8 @@ function render(){
     if(tp){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot ttt"></span>Tic Tac Toe <b>${escape(tp.wins||0)}W-${escape(tp.losses||0)}L-${escape(tp.draws||0)}D</b> · ${escape(tp.games||0)} games`;pl.appendChild(d);anyProgress=true;}
     const lp=readJSON('ludo_'+user.name);
     if(lp){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot ludo"></span>Ludo <b>Bot ${escape(lp.botWins||0)}-${escape(lp.botLosses||0)}</b> · 2 phones ${escape(lp.remoteWins||0)}-${escape(lp.remoteLosses||0)}`;pl.appendChild(d);anyProgress=true;}
+    const gd=readJSON('geometrydash_'+user.name);
+    if(gd){let gbest=0;try{Object.keys(gd.best||{}).forEach(k=>{const n=Number(gd.best[k])||0;if(n>gbest)gbest=n;});}catch(e){}const gdone=Array.isArray(gd.done)?gd.done.length:0;let gcoins=0;try{Object.keys(gd.coins||{}).forEach(k=>{gcoins+=(gd.coins[k]||[]).length;});}catch(e){}const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot gd"></span>Geometry Dash <b>★${escape(gd.stars||0)}</b> · best ${escape(gbest)}% · ${escape(gdone)}/10 levels · ${escape(gcoins)}/30 ◆`;pl.appendChild(d);anyProgress=true;}
   }catch(e){}
   if(!anyProgress)pl.textContent='No progress yet. Play a game to get started.';
   renderGames($('glist'),DEFAULT_GAMES);
