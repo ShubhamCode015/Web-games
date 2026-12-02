@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" manifest="../../manifest.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07031a">
+<title>Geometry Dash</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+window.addEventListener('error',function(e){
+  try{
+    var d=document.getElementById('errbox');
+    if(!d){
+      d=document.createElement('div');
+      d.id='errbox';
+      d.setAttribute('role','alert');
+      d.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:#fff;font:12px/1.4 system-ui,sans-serif;padding:8px 10px;max-height:45%;overflow:auto';
+      (document.body||document.documentElement).appendChild(d);
+    }
+    d.textContent='Error: '+((e&&e.message)||'unknown error — please reload');
+  }catch(_){}
+},true);
+</script>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="c" width="360" height="480" aria-label="Geometry Dash game"></canvas>
+    <button id="pauseBtn" class="pausebtn hidden" type="button" aria-label="Pause">II</button>
+  </div>
+
+  <div id="menu" class="overlay">
+    <h2 class="logo">GEOMETRY <i>DASH</i></h2>
+    <p class="sub">WEBGAMES EDITION</p>
+    <p id="userinfo" class="small player"></p>
+    <div class="pills">
+      <span class="pill">★ <b id="mstars">0</b></span>
+      <span class="pill">DONE <b id="mdone">0/10</b></span>
+      <span class="pill">PACKS <b id="mpack">0/2</b></span>
+      <span class="pill">ATT <b id="matt">0</b></span>
+    </div>
+    <div class="selbox">
+      <span class="selsmall">SELECTED LEVEL</span>
+      <b id="selname">Level 1 · Stereo Start</b>
+      <span id="selmeta">Easy · Best 0% · Coins 0/3</span>
+    </div>
+    <button id="playBtn" class="play">Play</button>
+    <div class="btnrow">
+      <button id="levelsBtn" class="alt">Levels</button>
+      <button id="home" class="alt">Home</button>
+    </div>
+    <div class="btnrow">
+      <button id="shopBtn" class="alt">Icons</button>
+      <button id="awardsBtn" class="alt">Awards</button>
+    </div>
+    <div class="toggles">
+      <button id="practiceBtn" class="tog">Practice: Off</button>
+      <button id="musicBtn" class="tog">Music: On</button>
+      <button id="sfxBtn" class="tog">Sound: On</button>
+    </div>
+    <p class="hint small">5 / Enter / Tap = Jump/Flip/Flap · Hold = Fly/Wave · 0 = Pause<br>Ship · Ball · UFO · Wave portals · One hit = restart.</p>
+  </div>
+
+  <div id="levels" class="overlay hidden">
+    <h2 class="logo smalllogo">LEVELS</h2>
+    <p class="sub">10 LEVELS · CLEAR ONE TO UNLOCK THE NEXT</p>
+    <div id="llist" class="llist"></div>
+    <button id="back1" class="alt backbtn">Back</button>
+  </div>
+
+  <div id="shop" class="overlay hidden">
+    <h2 class="logo smalllogo">ICONS</h2>
+    <p class="sub">UNLOCK WITH STARS · SELECT YOUR CUBE</p>
+    <p id="shopstars" class="pauseline">★ 0</p>
+    <div id="ilist" class="ilist"></div>
+    <button id="backShop" class="alt backbtn">Back</button>
+  </div>
+
+  <div id="awards" class="overlay hidden">
+    <h2 class="logo smalllogo">AWARDS</h2>
+    <p class="sub">OFFLINE ACHIEVEMENTS</p>
+    <div id="astats" class="statsbox"></div>
+    <div id="alist" class="alist"></div>
+    <button id="backAwards" class="alt backbtn">Back</button>
+  </div>
+
+  <div id="pausev" class="overlay hidden">
+    <h2 class="logo smalllogo">PAUSED</h2>
+    <p id="plevel" class="pauseline"></p>
+    <p class="small">Progress <b id="ppct">0%</b></p>
+    <button id="resume">Resume</button>
+    <button id="restart" class="alt">Restart</button>
+    <button id="ppractice" class="alt">Practice: Off</button>
+    <button id="menuP" class="alt">Menu</button>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <h2 id="otitle" class="logo smalllogo">LEVEL COMPLETE!</h2>
+    <p id="otext" class="pauseline"></p>
+    <p id="ostats" class="small"></p>
+    <button id="next">Next Level</button>
+    <button id="replay" class="alt">Replay</button>
+    <button id="menuO" class="alt">Menu</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
