@@ -1,5 +1,10 @@
 const KEY='wg_user';
 const DEFAULT_GAMES=[
+  {title:'Bhoot Bhaag',path:'games/bhoot/index.html',icon:'👻',desc:'NEW • Bhoot se bhaago, diya jalao!'},
+  {title:'Mendhak Machhli',path:'games/mendhak/index.html',icon:'🐸',desc:'NEW • Taal paar karo, magar se bacho!'},
+  {title:'Makkhi Maaro',path:'games/makkhi/index.html',icon:'🪰',desc:'NEW • Chapad se makkhi maaro!'},
+  {title:'Tokri Tod',path:'games/tokri/index.html',icon:'🧺',desc:'NEW • Samosa pakdo, mirchi chhodo!'},
+  {title:'Yaad Dash',path:'games/yaad/index.html',icon:'🧠',desc:'NEW • Funny memory card game'},
   {title:'Racing',path:'games/racing/index.html',icon:'🏎️',desc:'2D top-down street racing'},
   {title:'Boxing',path:'games/boxing/index.html',icon:'🥊',desc:'2D side-view ring fighting'},
   {title:'Hill Climb',path:'games/hillclimb/index.html',icon:'🚙',desc:'Off-road hill climbing'},
@@ -123,6 +128,16 @@ function render(){
     if(lp){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot ludo"></span>Ludo <b>Bot ${escape(lp.botWins||0)}-${escape(lp.botLosses||0)}</b> · 2 phones ${escape(lp.remoteWins||0)}-${escape(lp.remoteLosses||0)}`;pl.appendChild(d);anyProgress=true;}
     const gd=readJSON('geometrydash_'+user.name);
     if(gd){let gbest=0;try{Object.keys(gd.best||{}).forEach(k=>{const n=Number(gd.best[k])||0;if(n>gbest)gbest=n;});}catch(e){}const gdone=Array.isArray(gd.done)?gd.done.length:0;let gcoins=0;try{Object.keys(gd.coins||{}).forEach(k=>{gcoins+=(gd.coins[k]||[]).length;});}catch(e){}const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot gd"></span>Geometry Dash <b>★${escape(gd.stars||0)}</b> · best ${escape(gbest)}% · ${escape(gdone)}/10 levels · ${escape(gcoins)}/30 ◆`;pl.appendChild(d);anyProgress=true;}
+    const bh=readJSON('bhoot_'+user.name);
+    if(bh){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot bhoot"></span>Bhoot Bhaag <b>Lv ${escape(bh.level||1)}</b> · $${escape(bh.money||0)} · best ${escape(bh.best||0)}`;pl.appendChild(d);anyProgress=true;}
+    const me=readJSON('mendhak_'+user.name);
+    if(me){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot mendhak"></span>Mendhak <b>Lv ${escape(me.level||1)}</b> · $${escape(me.money||0)} · best ${escape(me.best||0)}`;pl.appendChild(d);anyProgress=true;}
+    const mk=readJSON('makkhi_'+user.name);
+    if(mk){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot makkhi"></span>Makkhi <b>Lv ${escape(mk.level||1)}</b> · $${escape(mk.money||0)} · best ${escape(mk.best||0)}`;pl.appendChild(d);anyProgress=true;}
+    const tk=readJSON('tokri_'+user.name);
+    if(tk){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot tokri"></span>Tokri <b>Lv ${escape(tk.level||1)}</b> · $${escape(tk.money||0)} · best ${escape(tk.best||0)}`;pl.appendChild(d);anyProgress=true;}
+    const yd=readJSON('yaad_'+user.name);
+    if(yd){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot yaad"></span>Yaad Dash <b>Level ${escape(yd.memLevel||1)}</b> · $${escape(yd.money||0)} · best ${escape(yd.best||0)}`;pl.appendChild(d);anyProgress=true;}
   }catch(e){}
   if(!anyProgress)pl.textContent='No progress yet. Play a game to get started.';
   renderGames($('glist'),DEFAULT_GAMES);

@@ -41,6 +41,11 @@ button.mini{width:auto;padding:7px 12px;font-size:13px;margin:0;background:#3a3a
 .dot.ttt{background:#38bdf8;box-shadow:0 0 8px #38bdf8}
 .dot.ludo{background:#a78bfa;box-shadow:0 0 8px #a78bfa}
 .dot.gd{background:#ff4d6d;box-shadow:0 0 8px #ff4d6d}
+.dot.bhoot{background:#a78bfa;box-shadow:0 0 8px #a78bfa}
+.dot.mendhak{background:#4ade80;box-shadow:0 0 8px #4ade80}
+.dot.makkhi{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
+.dot.tokri{background:#fb923c;box-shadow:0 0 8px #fb923c}
+.dot.yaad{background:#e879f9;box-shadow:0 0 8px #e879f9}
 .small{font-size:12px;color:var(--muted);line-height:1.5}
 .hidden{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
