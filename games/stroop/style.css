@@ -1,0 +1,5 @@
+:root{--acc:#e879f9;--acc2:#a21caf;--bg1:#2e1065;--bg2:#0d0518}
+#board{background:linear-gradient(180deg,#1d0b3d,#120726);padding:10px}
+.stroopword{font-size:40px;letter-spacing:3px}
+.optbtn.colbtn{min-height:48px}
+@media (max-height:520px){.stroopword{font-size:32px}}
