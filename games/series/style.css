@@ -1,0 +1,3 @@
+:root{--acc:#fb7185;--acc2:#e11d48;--bg1:#3d0a1e;--bg2:#16030c}
+#board{background:linear-gradient(180deg,#2b0716,#1a0410);padding:10px}
+@media (max-height:520px){.qtext{font-size:22px}}
