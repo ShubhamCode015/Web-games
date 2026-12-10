@@ -1,0 +1,4 @@
+:root{--acc:#c084fc;--acc2:#9333ea;--bg1:#2a1065;--bg2:#0d0518}
+#board{background:linear-gradient(180deg,#1d0b3d,#120726);padding:10px}
+#memgrid{max-width:280px;margin:0 auto}
+.cellbtn.given{cursor:default}
