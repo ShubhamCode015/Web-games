@@ -369,6 +369,70 @@
     };
   }
 
+  /* ---------- Matiks-style duel system: tiers, Elo, bot difficulty ---------- */
+  var TIERS = [
+    { name: 'Novice', icon: '🌱', min: 0 },
+    { name: 'Bronze', icon: '🥉', min: 900 },
+    { name: 'Silver', icon: '🥈', min: 1100 },
+    { name: 'Gold', icon: '🥇', min: 1300 },
+    { name: 'Platinum', icon: '💠', min: 1500 },
+    { name: 'Diamond', icon: '💎', min: 1700 },
+    { name: 'Master', icon: '👑', min: 1900 },
+    { name: 'Grandmaster', icon: '🏆', min: 2100 }
+  ];
+  function tierOf(rating) {
+    var t = TIERS[0], i;
+    for (i = TIERS.length - 1; i >= 0; i--) {
+      if (rating >= TIERS[i].min) { t = TIERS[i]; break; }
+    }
+    var next = null;
+    for (i = 0; i < TIERS.length; i++) {
+      if (TIERS[i].min > rating) { next = TIERS[i]; break; }
+    }
+    return { name: t.name, icon: t.icon, min: t.min, next: next ? (next.min - rating) + ' pts to ' + next.name : null };
+  }
+  function eloDelta(myRating, oppRating, result) {
+    var expected = 1 / (1 + Math.pow(10, (oppRating - myRating) / 400));
+    return Math.round(32 * (result - expected));
+  }
+  var DIFFS = {
+    easy:   { label: 'Easy 😊',     offset: -250, acc: 0.62, speedMul: 1.55, coinBonus: 5,  names: ['Chintu Bot', 'Slow-Mo Bot', 'Cutie Bot'] },
+    normal: { label: 'Normal 🙂',    offset: -40,  acc: 0.80, speedMul: 1.0,  coinBonus: 15, names: ['Speedy Rani', 'Calc-u-Lator', 'Mathu Bhaiya'] },
+    hard:   { label: 'Hard 😤',     offset: 150,  acc: 0.90, speedMul: 0.72, coinBonus: 30, names: ['Turbo Teja', 'Professor Pro', 'Lightning Lekha'] },
+    expert: { label: 'Expert 💀',   offset: 320,  acc: 0.97, speedMul: 0.5,  coinBonus: 50, names: ['Turbo Titan', 'Grandma Genius', 'Equation Emperor'] }
+  };
+  function fixDuelState(state) {
+    if (typeof state.rating !== 'number' || !isFinite(state.rating) || state.rating < 100) state.rating = 1000;
+    ['wins', 'losses', 'draws', 'winStreak', 'bestWinStreak'].forEach(function (f) {
+      if (typeof state[f] !== 'number' || !isFinite(state[f]) || state[f] < 0) state[f] = 0;
+    });
+    if (!DIFFS[state.diff]) state.diff = 'normal';
+    return state;
+  }
+  function oppRating(state) {
+    var d = DIFFS[state.diff] || DIFFS.normal;
+    return Math.max(300, Math.round(state.rating + d.offset + (Math.random() * 100 - 50)));
+  }
+  /* result: 1 win, 0 loss, 0.5 draw. Returns rating delta actually applied. */
+  function applyDuelResult(state, opp, result) {
+    var delta = eloDelta(state.rating, opp, result);
+    state.rating = Math.max(100, state.rating + delta);
+    if (result === 1) {
+      state.wins++; state.winStreak++;
+      state.bestWinStreak = Math.max(state.bestWinStreak, state.winStreak);
+      state.best = Math.max(state.best || 0, state.rating);
+    } else if (result === 0) {
+      state.losses++; state.winStreak = 0;
+    } else {
+      state.draws++; state.winStreak = 0;
+    }
+    return delta;
+  }
+  function botName(diffKey) {
+    var d = DIFFS[diffKey] || DIFFS.normal;
+    return d.names[rnd(d.names.length)];
+  }
+
   root.Kai = {
     $: $,
     storeGet: storeGet,
@@ -393,6 +457,14 @@
     toast: toast,
     rrect: rrect,
     emoji: emoji,
-    makeFx: makeFx
+    makeFx: makeFx,
+    TIERS: TIERS,
+    tierOf: tierOf,
+    eloDelta: eloDelta,
+    DIFFS: DIFFS,
+    fixDuelState: fixDuelState,
+    oppRating: oppRating,
+    applyDuelResult: applyDuelResult,
+    botName: botName
   };
 })(typeof window !== 'undefined' ? window : this);

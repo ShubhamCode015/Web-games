@@ -100,3 +100,71 @@ button:disabled{background:#26304a;color:#7c8aa5;cursor:default}
   .overlay>*+*{margin-top:9px}
   #mlist>*+*{margin-top:7px}
 }
+
+/* --- Matiks-style duel UI (shared by the 5 math duel games) --- */
+.diffline{display:flex;gap:6px;width:100%;justify-content:center;flex-wrap:wrap}
+.diffline button{flex:1;min-width:0;padding:9px 4px;font-size:12px;background:#2b3350}
+.diffline button.on{background:linear-gradient(180deg,var(--acc),var(--acc2));outline:2px solid #ffd166}
+.difflabel{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9fb0cc}
+.tierbadge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--acc);color:#fff;font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px}
+.statline{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#d3ddf2}
+.statline b{color:#fff}
+
+#versus{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:7px 10px}
+.vrow{display:flex;align-items:center;gap:8px;margin:3px 0}
+.vrow .vn{width:86px;font-size:11px;font-weight:700;color:#cfe0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow .vn.bot{color:#fda4af}
+.vbar{flex:1;height:10px;background:rgba(0,0,0,.5);border-radius:6px;overflow:hidden}
+.vbar i{display:block;height:100%;border-radius:6px;transition:width .35s}
+.vbar.me i{background:linear-gradient(90deg,var(--acc),#ffd166)}
+.vbar.bot i{background:linear-gradient(90deg,#f43f5e,#fb923c)}
+.vrow .vs{width:34px;text-align:right;font-size:12px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+
+.qbox{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 10px;text-align:center}
+.qtext{font-size:34px;font-weight:800;color:#fff;letter-spacing:1px;font-variant-numeric:tabular-nums;min-height:44px}
+.qsub{font-size:12px;color:#9fb0cc;margin-top:2px}
+.entrybox{display:inline-block;min-width:130px;margin-top:6px;font-size:26px;font-weight:800;color:#ffd166;background:rgba(0,0,0,.45);border:2px solid var(--acc);border-radius:10px;padding:4px 14px;font-variant-numeric:tabular-nums}
+.entrybox.empty{color:#5f6f8f}
+.feedback{min-height:20px;font-size:13px;font-weight:700;text-align:center;color:#ffd166}
+.feedback.good{color:#6ee7a8}
+.feedback.bad{color:#fda4af}
+.feedback.botline{color:#fda4af;font-size:12px}
+
+.optgrid{display:flex;flex-wrap:wrap;margin:-4px}
+.optbtn{width:calc(50% - 8px);margin:4px;min-width:0;padding:13px 6px;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.optbtn.sel{outline:3px solid #ffd166;outline-offset:1px}
+.optbtn.right{background:linear-gradient(180deg,#22c55e,#15803d)}
+.optbtn.wrong{background:linear-gradient(180deg,#ef4444,#b91c1c)}
+
+.numpad{display:flex;flex-wrap:wrap;margin:-4px}
+.npbtn{width:calc(33.33% - 8px);margin:4px;min-width:0;padding:11px 4px;font-size:17px;font-weight:800;background:#2b3350;font-variant-numeric:tabular-nums}
+.npbtn.sel{outline:3px solid #ffd166;outline-offset:1px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.npbtn.go{background:linear-gradient(180deg,#22c55e,#15803d);width:calc(66.66% - 8px)}
+
+.cellgrid{display:flex;flex-wrap:wrap;margin:-3px;justify-content:center}
+.cellbtn{width:calc(25% - 6px);margin:3px;min-width:0;height:52px;padding:0;font-size:20px;font-weight:800;background:linear-gradient(160deg,#2c3757,#1a2238);font-variant-numeric:tabular-nums}
+.cellbtn.cols3{width:calc(33.33% - 6px)}
+.cellbtn.sel{outline:3px solid #ffd166;outline-offset:1px}
+.cellbtn.given{background:rgba(255,255,255,.14);color:#ffd166;cursor:default}
+.cellbtn.filled{background:linear-gradient(160deg,var(--acc),var(--acc2))}
+.cellbtn.bad{background:linear-gradient(160deg,#ef4444,#991b1b)}
+.cellbtn.opcell{background:transparent;border:1px solid rgba(255,255,255,.12);color:#9fb0cc;font-size:16px;cursor:default;text-shadow:none}
+.bankrow{display:flex;flex-wrap:wrap;justify-content:center;margin:-3px}
+.bankbtn{width:auto;min-width:52px;margin:3px;padding:9px 10px;font-size:16px;font-weight:800;background:#2b3350;font-variant-numeric:tabular-nums}
+.bankbtn.sel{outline:3px solid #ffd166;outline-offset:1px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.bankbtn.used{opacity:.35}
+.zonehint{font-size:11px;text-align:center;color:#9fb0cc}
+.zonehint b{color:#ffd166}
+@media (max-width:300px){
+  .qtext{font-size:25px;min-height:33px}
+  .qsub{font-size:11px}
+}
+@media (max-height:520px){
+  .npbtn{padding:7px 4px;font-size:15px;margin:3px}
+  .qbox{padding:8px}
+  .entrybox{font-size:20px;padding:2px 10px}
+  #versus{padding:5px 8px}
+  .feedback{min-height:16px;font-size:12px}
+  .optbtn{padding:9px 6px;font-size:17px}
+  .cellbtn{height:44px}
+}
