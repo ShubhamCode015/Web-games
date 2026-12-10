@@ -1,0 +1,4 @@
+:root{--acc:#94a3b8;--acc2:#64748b;--bg1:#1e293b;--bg2:#070b12}
+#board{background:linear-gradient(180deg,#111c2b,#0a121e);padding:10px}
+#memgrid{max-width:272px;margin:0 auto}
+.cagelabel{position:absolute;left:3px;top:1px;font-size:9px;font-weight:800;color:#ffd166;letter-spacing:.3px}

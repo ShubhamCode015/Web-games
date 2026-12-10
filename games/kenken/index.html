@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" manifest="../../manifest.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#180b2e">
+<title>KenKen Duel</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../funny.css">
+<link rel="stylesheet" href="style.css">
+<script>
+window.addEventListener('error',function(e){
+  try{
+    var d=document.getElementById('errbox');
+    if(!d){
+      d=document.createElement('div');
+      d.id='errbox';
+      d.setAttribute('role','alert');
+      d.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:#fff;font:12px/1.4 system-ui,sans-serif;padding:8px 10px;max-height:45%;overflow:auto';
+      (document.body||document.documentElement).appendChild(d);
+    }
+    d.textContent='Error: '+((e&&e.message)||'unknown error — please reload');
+  }catch(_){}
+},true);
+</script>
+</head>
+<body>
+<div id="wrap">
+  <div id="topbar">
+    <div class="brand">🧩 KENKEN<span>cage maths</span></div>
+    <button id="mute" class="iconbtn" type="button">Sound: On</button>
+  </div>
+
+  <div id="hud">
+    <div class="box gold"><span class="lbl">Score</span><b id="gscore">0</b></div>
+    <div class="box"><span class="lbl">Bhara</span><b id="gfilled">0/7</b></div>
+    <div class="box"><span class="lbl">Time</span><b id="gtime">90</b></div>
+  </div>
+
+  <div id="versus">
+    <div class="vrow"><span class="vn">You</span><div class="vbar me"><i id="barYou" style="width:0%"></i></div><span class="vs" id="numYou">0</span></div>
+    <div class="vrow"><span class="vn bot" id="botNameHud">Bot</span><div class="vbar bot"><i id="barBot" style="width:0%"></i></div><span class="vs" id="numBot">0</span></div>
+  </div>
+
+  <div id="boardWrap">
+    <div id="board">
+      <div id="memgrid" class="memgrid" aria-label="Mini sudoku grid"></div>
+      <div class="zonehint" id="zonehint">Cell chuno, <b>5</b> dabao, cage ka number lagao!</div>
+      <div class="feedback" id="feedback">Ready?</div>
+      <div class="bankrow" id="padrow"></div>
+    </div>
+  </div>
+
+  <div id="gameFooter">
+    <span id="hint" class="small">D-pad move · 1-4 type · 5 = lagao · 0 = Pause</span>
+    <div class="fbtns">
+      <button id="pauseBtn" type="button">Pause</button>
+      <button id="menuBtn" type="button" class="alt">Menu</button>
+    </div>
+  </div>
+
+  <div id="menu" class="overlay">
+    <h2>🧩 KenKen Duel</h2>
+    <p id="userinfo"></p>
+    <p><span class="tierbadge" id="mtier">🌱 Novice · 1000</span></p>
+    <p id="mstats" class="small"></p>
+    <div class="difflabel">Bot Difficulty</div>
+    <div class="diffline" id="diffLine">
+      <button type="button" data-diff="easy">Easy</button>
+      <button type="button" data-diff="normal">Normal</button>
+      <button type="button" data-diff="hard">Hard</button>
+      <button type="button" data-diff="expert">Expert 💀</button>
+    </div>
+    <p class="joke" id="mjoke">Bot bola: "Cage ka baap hoon!" 🤖</p>
+    <button id="startRanked">⚔️ Ranked Duel</button>
+    <button id="startPractice" class="alt">Practice (no rating)</button>
+    <button id="missions">Missions</button>
+    <div class="btnrow">
+      <button id="muteMenu" class="alt">Sound: On</button>
+      <button id="home" class="alt">Home</button>
+    </div>
+    <p class="small">PRO puzzle! Har row/column me 1-4 ek baar aayega. Chhote box (cage) par diya operation-target pura karo — jaise 6x matlab us cage ke numbers ka guna 6 aana chahiye! Pehle pura bharne wala jeeta.</p>
+  </div>
+
+  <div id="missv" class="overlay hidden">
+    <h2>Missions</h2>
+    <div id="mlist"></div>
+    <button id="back2">Back</button>
+  </div>
+
+  <div id="pausev" class="overlay hidden">
+    <h2>Paused</h2>
+    <p>Score: <b id="pscore">0</b> · Bhara: <b id="pfixed">0</b></p>
+    <button id="resume">Resume</button>
+    <button id="restart" class="alt">Restart Duel</button>
+    <button id="menuP" class="alt">Menu</button>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <h2 id="otitle">Jeet Gaye! 🏆</h2>
+    <p id="otext"></p>
+    <p><span class="tierbadge" id="otier"></span></p>
+    <p id="orating"></p>
+    <p>Score: <b id="oscore"></b> · Bhara: <b id="ofilled"></b> · Coins: <b id="ocoins"></b></p>
+    <button id="retry">Rematch ⚔️</button>
+    <button id="menu2" class="alt">Menu</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+<script src="../funny.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
