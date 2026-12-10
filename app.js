@@ -1,5 +1,15 @@
 const KEY='wg_user';
 const DEFAULT_GAMES=[
+  {title:'Stroop Duel',path:'games/stroop/index.html',icon:'👁️',desc:'PRO • Rang pakdo, shabd nahi!'},
+  {title:'Agla Number',path:'games/series/index.html',icon:'🔗',desc:'PRO • Series ka pattern dhundho!'},
+  {title:'Chain Tod',path:'games/chain/index.html',icon:'⛓️',desc:'PRO • Running total dimaag me!'},
+  {title:'Snap Yaad',path:'games/snap/index.html',icon:'📸',desc:'PRO • Grid flash yaad karo!'},
+  {title:'KenKen Duel',path:'games/kenken/index.html',icon:'🧩',desc:'PRO • Cage maths puzzle duel'},
+  {title:'Math Sprint Duel',path:'games/sprint/index.html',icon:'⚡',desc:'NEW • Bot duel! 10 sahi pehle = jeet'},
+  {title:'Fastest Fingers',path:'games/fingers/index.html',icon:'👆',desc:'NEW • Bot se tez jawab do!'},
+  {title:'Flash Anzan Duel',path:'games/flash/index.html',icon:'🧠',desc:'NEW • Flash numbers yaad karo!'},
+  {title:'Cross Math Duel',path:'games/cross/index.html',icon:'✖️',desc:'NEW • Cross equation puzzle duel'},
+  {title:'Mini Sudoku Duel',path:'games/sudoku/index.html',icon:'🔢',desc:'NEW • 4x4 sudoku bot race'},
   {title:'Bhoot Bhaag',path:'games/bhoot/index.html',icon:'👻',desc:'NEW • Bhoot se bhaago, diya jalao!'},
   {title:'Mendhak Machhli',path:'games/mendhak/index.html',icon:'🐸',desc:'NEW • Taal paar karo, magar se bacho!'},
   {title:'Makkhi Maaro',path:'games/makkhi/index.html',icon:'🪰',desc:'NEW • Chapad se makkhi maaro!'},
@@ -28,6 +38,7 @@ let user=readJSON(KEY);
 
 function saveUser(u){user=u;storeSet(KEY,JSON.stringify(u));}
 function escape(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function tierName(r){r=Number(r)||1000;if(r>=2100)return '🏆 Grandmaster';if(r>=1900)return '👑 Master';if(r>=1700)return '💎 Diamond';if(r>=1500)return '💠 Platinum';if(r>=1300)return '🥇 Gold';if(r>=1100)return '🥈 Silver';if(r>=900)return '🥉 Bronze';return '🌱 Novice';}
 
 function showFatal(msg){
   const app=$('app');
@@ -138,6 +149,10 @@ function render(){
     if(tk){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot tokri"></span>Tokri <b>Lv ${escape(tk.level||1)}</b> · $${escape(tk.money||0)} · best ${escape(tk.best||0)}`;pl.appendChild(d);anyProgress=true;}
     const yd=readJSON('yaad_'+user.name);
     if(yd){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot yaad"></span>Yaad Dash <b>Level ${escape(yd.memLevel||1)}</b> · $${escape(yd.money||0)} · best ${escape(yd.best||0)}`;pl.appendChild(d);anyProgress=true;}
+    [['sprint','Sprint','sprint'],['fingers','Fingers','fingers'],['flash','Flash','flash'],['cross','Cross','cross'],['sudoku','Sudoku','sudoku'],['stroop','Stroop','stroop'],['series','Agla Number','series'],['chain','Chain','chain'],['snap','Snap','snap'],['kenken','KenKen','kenken']].forEach(function(cfg){
+      const dp=readJSON(cfg[0]+'_'+user.name);
+      if(dp){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot ${cfg[2]}"></span>${cfg[1]} Duel <b>${escape(tierName(dp.rating))} ${escape(dp.rating||1000)}</b> · ${escape(dp.wins||0)}W-${escape(dp.losses||0)}L`;pl.appendChild(d);anyProgress=true;}
+    });
   }catch(e){}
   if(!anyProgress)pl.textContent='No progress yet. Play a game to get started.';
   renderGames($('glist'),DEFAULT_GAMES);

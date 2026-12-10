@@ -46,6 +46,16 @@ button.mini{width:auto;padding:7px 12px;font-size:13px;margin:0;background:#3a3a
 .dot.makkhi{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
 .dot.tokri{background:#fb923c;box-shadow:0 0 8px #fb923c}
 .dot.yaad{background:#e879f9;box-shadow:0 0 8px #e879f9}
+.dot.sprint{background:#818cf8;box-shadow:0 0 8px #818cf8}
+.dot.fingers{background:#38bdf8;box-shadow:0 0 8px #38bdf8}
+.dot.flash{background:#facc15;box-shadow:0 0 8px #facc15}
+.dot.cross{background:#34d399;box-shadow:0 0 8px #34d399}
+.dot.sudoku{background:#c084fc;box-shadow:0 0 8px #c084fc}
+.dot.stroop{background:#e879f9;box-shadow:0 0 8px #e879f9}
+.dot.series{background:#fb7185;box-shadow:0 0 8px #fb7185}
+.dot.chain{background:#fb923c;box-shadow:0 0 8px #fb923c}
+.dot.snap{background:#2dd4bf;box-shadow:0 0 8px #2dd4bf}
+.dot.kenken{background:#94a3b8;box-shadow:0 0 8px #94a3b8}
 .small{font-size:12px;color:var(--muted);line-height:1.5}
 .hidden{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
