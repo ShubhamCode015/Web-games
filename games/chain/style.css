@@ -1,0 +1,4 @@
+:root{--acc:#f97316;--acc2:#ea580c;--bg1:#3a1c09;--bg2:#120702}
+#board{background:linear-gradient(180deg,#2b1508,#1a0d04);padding:10px}
+.chainbig{font-size:42px}
+@media (max-height:520px){.chainbig{font-size:32px}}
