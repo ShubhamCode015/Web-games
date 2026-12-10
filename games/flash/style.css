@@ -1,0 +1,3 @@
+:root{--acc:#facc15;--acc2:#ca8a04;--bg1:#2a2110;--bg2:#0c0903}
+#board{background:linear-gradient(180deg,#221a08,#150f04);padding:10px}
+.flashbig{font-size:56px !important}
