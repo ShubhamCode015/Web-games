@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" manifest="../../manifest.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#5c0b0b">
+<title>Level Devil</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+window.addEventListener('error',function(e){
+  try{
+    var d=document.getElementById('errbox');
+    if(!d){
+      d=document.createElement('div');
+      d.id='errbox';
+      d.setAttribute('role','alert');
+      d.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:#fff;font:12px/1.4 system-ui,sans-serif;padding:8px 10px;max-height:45%;overflow:auto';
+      (document.body||document.documentElement).appendChild(d);
+    }
+    d.textContent='Error: '+((e&&e.message)||'unknown error — please reload');
+  }catch(_){}
+},true);
+</script>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="c" width="360" height="480" aria-label="Level Devil troll platformer"></canvas>
+    <div id="touchctl" class="touchctl" aria-hidden="true">
+      <button id="tLeft" class="tbtn" type="button" aria-label="Left">&#9664;</button>
+      <button id="tJump" class="tbtn jump" type="button" aria-label="Jump">JUMP</button>
+      <button id="tRight" class="tbtn" type="button" aria-label="Right">&#9654;</button>
+    </div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="pausev" class="overlay hidden">
+    <h2>RUKO!</h2>
+    <p id="pinfo" class="small"></p>
+    <button id="resume">Resume</button>
+    <button id="restart" class="alt">Restart Level</button>
+    <button id="skip" class="alt skipbtn hidden">Skip Level</button>
+    <div class="btnrow">
+      <button id="pmute" class="alt">Sound: On</button>
+      <button id="mapP" class="alt">Map</button>
+    </div>
+    <p class="small hint">0 / Back = resume &middot; * = restart</p>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <h2 id="otitle">NIKAL GAYE!</h2>
+    <p id="otext"></p>
+    <p id="ostats" class="small"></p>
+    <p id="odoor" class="small goldtext"></p>
+    <button id="next">Next Level</button>
+    <div class="btnrow">
+      <button id="retry" class="alt">Retry</button>
+      <button id="mapO" class="alt">Map</button>
+    </div>
+  </div>
+
+  <div id="ending" class="overlay hidden">
+    <div class="crown">&#9819;</div>
+    <h2>DEVIL SE NIKAL GAYE!</h2>
+    <p id="etext"></p>
+    <p id="estats" class="small"></p>
+    <button id="eplay">Play Again</button>
+    <button id="emap" class="alt">Map</button>
+  </div>
+
+  <div id="missv" class="overlay hidden">
+    <h2>MISSIONS</h2>
+    <p class="small">Trolls ko harao, coins kamao!</p>
+    <div id="mlist" class="mlist"></div>
+    <button id="mback">Back</button>
+  </div>
+</div>
+<script src="../funny.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
