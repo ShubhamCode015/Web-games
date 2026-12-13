@@ -1,4 +1,4 @@
-const CACHE='wg-5895fdcab8';
+const CACHE='wg-581a6b5eb6';
 const CORE=[
   './',
   './manifest.appcache',
@@ -43,6 +43,10 @@ const CORE=[
   './games/kenken/game.js',
   './games/kenken/index.html',
   './games/kenken/style.css',
+  './games/leveldevil/game.js',
+  './games/leveldevil/index.html',
+  './games/leveldevil/levels.js',
+  './games/leveldevil/style.css',
   './games/ludo/engine.js',
   './games/ludo/game.js',
   './games/ludo/index.html',

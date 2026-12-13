@@ -1,5 +1,6 @@
 const KEY='wg_user';
 const DEFAULT_GAMES=[
+  {title:'Level Devil',path:'games/leveldevil/index.html',icon:'😈',desc:'TROLL • 16 doors · 80 levels · KaiOS keypad'},
   {title:'Stroop Duel',path:'games/stroop/index.html',icon:'👁️',desc:'PRO • Rang pakdo, shabd nahi!'},
   {title:'Agla Number',path:'games/series/index.html',icon:'🔗',desc:'PRO • Series ka pattern dhundho!'},
   {title:'Chain Tod',path:'games/chain/index.html',icon:'⛓️',desc:'PRO • Running total dimaag me!'},
@@ -139,6 +140,8 @@ function render(){
     if(lp){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot ludo"></span>Ludo <b>Bot ${escape(lp.botWins||0)}-${escape(lp.botLosses||0)}</b> · 2 phones ${escape(lp.remoteWins||0)}-${escape(lp.remoteLosses||0)}`;pl.appendChild(d);anyProgress=true;}
     const gd=readJSON('geometrydash_'+user.name);
     if(gd){let gbest=0;try{Object.keys(gd.best||{}).forEach(k=>{const n=Number(gd.best[k])||0;if(n>gbest)gbest=n;});}catch(e){}const gdone=Array.isArray(gd.done)?gd.done.length:0;let gcoins=0;try{Object.keys(gd.coins||{}).forEach(k=>{gcoins+=(gd.coins[k]||[]).length;});}catch(e){}const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot gd"></span>Geometry Dash <b>★${escape(gd.stars||0)}</b> · best ${escape(gbest)}% · ${escape(gdone)}/10 levels · ${escape(gcoins)}/30 ◆`;pl.appendChild(d);anyProgress=true;}
+    const ld=readJSON('leveldevil_'+user.name);
+    if(ld){const ldone=Array.isArray(ld.done)?ld.done.length:0;const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot leveldevil"></span>Level Devil <b>Lv ${escape(ld.level||1)}</b> · ${escape(ldone)}/80 levels · ${escape(ld.deaths||0)} deaths`;pl.appendChild(d);anyProgress=true;}
     const bh=readJSON('bhoot_'+user.name);
     if(bh){const d=document.createElement('div');d.className='progline';d.innerHTML=`<span class="dot bhoot"></span>Bhoot Bhaag <b>Lv ${escape(bh.level||1)}</b> · $${escape(bh.money||0)} · best ${escape(bh.best||0)}`;pl.appendChild(d);anyProgress=true;}
     const me=readJSON('mendhak_'+user.name);

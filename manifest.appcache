@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Offline Web Games wg-5895fdcab8
+# Offline Web Games wg-581a6b5eb6
 
 CACHE:
 app.js
@@ -43,6 +43,10 @@ games/hillclimb/style.css
 games/kenken/game.js
 games/kenken/index.html
 games/kenken/style.css
+games/leveldevil/game.js
+games/leveldevil/index.html
+games/leveldevil/levels.js
+games/leveldevil/style.css
 games/ludo/engine.js
 games/ludo/game.js
 games/ludo/index.html
@@ -112,6 +116,7 @@ games/geometrydash/ games/geometrydash/index.html
 games/gyani/ games/gyani/index.html
 games/hillclimb/ games/hillclimb/index.html
 games/kenken/ games/kenken/index.html
+games/leveldevil/ games/leveldevil/index.html
 games/ludo/ games/ludo/index.html
 games/makkhi/ games/makkhi/index.html
 games/mendhak/ games/mendhak/index.html
